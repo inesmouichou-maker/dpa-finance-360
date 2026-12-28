@@ -29,4 +29,20 @@ def page() -> str:
     return (ICI / "index.html").read_text(encoding="utf-8")
 
 
+@st.cache_resource
+def films() -> None:
+    """Le film est envoyé en morceaux (.part-a, .part-b…) : on le recolle au premier démarrage."""
+    for debut in (ICI / "static").glob("*.mp4.part-a"):
+        film = debut.with_suffix("")
+        parts = sorted(debut.parent.glob(film.name + ".part-*"))
+        if film.exists() and film.stat().st_size == sum(p.stat().st_size for p in parts):
+            continue
+        tmp = film.with_suffix(".tmp")
+        with tmp.open("wb") as sortie:
+            for p in parts:
+                sortie.write(p.read_bytes())
+        tmp.replace(film)
+
+
+films()
 st.iframe(page(), height=900)
