@@ -25,12 +25,13 @@ st.html(
 
 
 @st.cache_resource
-def page() -> str:
+def page(version: float) -> str:
+    """La page est relue dès que le fichier change."""
     return (ICI / "index.html").read_text(encoding="utf-8")
 
 
 @st.cache_resource
-def films() -> None:
+def films(version: float) -> None:
     """Le film est envoyé en morceaux (.part-a, .part-b…) : on le recolle au premier démarrage."""
     for debut in (ICI / "static").glob("*.mp4.part-a"):
         film = debut.with_suffix("")
@@ -44,5 +45,5 @@ def films() -> None:
         tmp.replace(film)
 
 
-films()
-st.iframe(page(), height=900)
+films(max((p.stat().st_mtime for p in (ICI / "static").glob("*.part-*")), default=0))
+st.iframe(page((ICI / "index.html").stat().st_mtime), height=900)

@@ -9,7 +9,7 @@ Cas pédagogique fictif, réalisé par Inass Mouichou et Fatima Zahrae Chakib, 5
 |---|---|
 | `streamlit_app.py` | Affiche la plateforme dans Streamlit |
 | `index.html` | La plateforme complète |
-| `static/` | Le film, en 1080p et en 720p, découpé en morceaux recollés au démarrage |
+| `static/` | Le film, en 1080p et en 720p, découpé en morceaux recollés au démarrage, et la voix de Nour |
 | `.streamlit/config.toml` | Autorise Streamlit à servir le film |
 | `requirements.txt` | Version de Streamlit |
 
